@@ -1,0 +1,24 @@
+// Scroll to Gallery
+document.getElementById("enter-btn").onclick = function() {
+  document.getElementById("gallery").scrollIntoView({ behavior: 'smooth' });
+};
+
+// Wallet Connect
+const walletBtn = document.getElementById("wallet-btn");
+
+walletBtn.onclick = async () => {
+  if (window.solana && window.solana.isPhantom) {
+    try {
+      const resp = await window.solana.connect();
+      alert(`Connected: ${resp.publicKey.toString()}`);
+      walletBtn.innerText = "Wallet Connected";
+      walletBtn.disabled = true;
+    } catch (err) {
+      console.error(err);
+      alert("Connection failed");
+    }
+  } else {
+    alert("Phantom Wallet not found! Please install Phantom.");
+  }
+};
+
